@@ -1,164 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Valentine 💗</title>
+  <meta charset="UTF-8">
+  <title>Will you be my Valentine?</title>
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 30px;
+    }
 
-<style>
-body {
-    margin: 0;
-    height: 100vh;
-    background: linear-gradient(
-        180deg,
-        #b5e8ff 0%,
-        #d9f4ff 40%,
-        #ffe6ef 100%
-    );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: Arial, sans-serif;
-    overflow: hidden;
-}
+    img {
+      width: 250px;
+      border-radius: 20px;
+    }
 
-/* Ocean waves */
-body::before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    width: 200%;
-    height: 200px;
-    background: radial-gradient(circle at 50% 0%, #ffffff80 20%, transparent 21%);
-    animation: wave 8s linear infinite;
-}
+    h1 {
+      color: #ff4d88;
+    }
 
-@keyframes wave {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-}
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      margin: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
 
-/* Heart */
-.heart-bg {
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    background: #ff9fc7;
-    transform: rotate(-45deg);
-    border-radius: 50px;
-    z-index: 1;
-}
-.heart-bg::before,
-.heart-bg::after {
-    content: "";
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    background: #ff9fc7;
-    border-radius: 50%;
-}
-.heart-bg::before {
-    top: -210px;
-    left: 0;
-}
-.heart-bg::after {
-    left: 210px;
-    top: 0;
-}
+    #yes {
+      background-color: #ff4d88;
+      color: white;
+    }
 
-.container {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    color: #d6336c;
-}
+    #no {
+      background-color: #cccccc;
+    }
 
-h1 {
-    font-size: 26px;
-    margin-bottom: 25px;
-}
-
-.buttons button {
-    display: block;
-    margin: 10px auto;
-    padding: 12px 26px;
-    font-size: 15px;
-    border: none;
-    border-radius: 20px;
-    background: #ff5fa2;
-    color: white;
-    cursor: pointer;
-    width: 220px;
-}
-
-.buttons button:hover {
-    background: #ff3d8b;
-}
-
-/* Cats */
-.cat-top {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 110px;
-    z-index: 3;
-}
-
-.cat-bottom {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 140px;
-    z-index: 3;
-}
-</style>
+    #loveMessage {
+      display: none;
+      margin-top: 30px;
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="heart-bg"></div>
+  <img src="cuddle.jpg" alt="Cute cats cuddling">
 
-<img class="cat-top"
-src="https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F63A.svg"
-alt="Cat love">
+  <h1>Will you be my Valentine? 💖</h1>
 
-<img class="cat-bottom"
-src="https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F63B.svg"
-alt="Cat heart eyes">
+  <div id="buttons">
+    <button id="yes" onclick="sayYes()">Yes</button>
+    <button id="no" onclick="moveNo()">No</button>
+  </div>
 
-<div class="container" id="content">
-    <h1>Will you be my Valentine? 💗</h1>
+  <div id="loveMessage">
+    <h1>I love you ❤️</h1>
+    <p>You mean the world to me.</p>
+  </div>
 
-    <div class="buttons">
-        <button onclick="yes()">Yes 💕</button>
-        <button onclick="yes()">Yes 💖</button>
-        <button onclick="yes()">Yes 💘</button>
-        <button onclick="yes()">Yes 🥰</button>
-    </div>
-</div>
+  <audio id="song">
+    <source src="golden-brown.mp3" type="audio/mpeg">
+  </audio>
 
-<!-- Music -->
-<iframe id="music"
-width="0" height="0"
-src="https://www.youtube.com/embed/z-GUjA67mdc?autoplay=0&loop=1&playlist=z-GUjA67mdc"
-allow="autoplay">
-</iframe>
+  <script>
+    function sayYes() {
+      document.getElementById("buttons").style.display = "none";
+      document.getElementById("loveMessage").style.display = "block";
 
-<script>
-function yes() {
-    // Change message
-    document.getElementById("content").innerHTML = `
-        <h1>I love you 💞</h1>
-        <p style="font-size:18px;margin-top:10px;">
-            You mean the world to me 🌍
-        </p>
-    `;
+      const song = document.getElementById("song");
+      song.play();
+    }
 
-    // Start music automatically
-    document.getElementById("music").src =
-    "https://www.youtube.com/embed/z-GUjA67mdc?autoplay=1&loop=1&playlist=z-GUjA67mdc";
-}
-</script>
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * 80 + "vw";
+      noBtn.style.top = Math.random() * 80 + "vh";
+    }
+  </script>
 
 </body>
 </html>
